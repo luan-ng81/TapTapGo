@@ -1,0 +1,361 @@
+/* TapTapGo Extension Styles */
+.taptapgo-extension-root {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #333;
+  pointer-events: auto;
+}
+
+/* Overlay and Container */
+.taptapgo-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2147483647;
+  outline: none;
+  overflow: hidden;
+}
+
+.taptapgo-container {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  max-width: 90vw;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  position: relative;
+}
+
+.taptapgo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 12px;
+}
+
+.taptapgo-header h2 {
+  margin: 0;
+  color: #1f2937;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.taptapgo-close-btn {
+  background: #ef4444;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+.taptapgo-close-btn:hover {
+  background: #dc2626;
+}
+
+/* Text Highlighter */
+.taptapgo-text-highlighter {
+  margin-bottom: 20px;
+}
+
+.taptapgo-typing-area {
+  background: #f9fafb;
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 16px;
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  font-size: 16px;
+  line-height: 1.6;
+  max-height: 200px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.taptapgo-char {
+  position: relative;
+}
+
+.taptapgo-char-correct {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.taptapgo-char-error {
+  background: #fecaca;
+  color: #dc2626;
+}
+
+.taptapgo-char-current {
+  background: #3b82f6;
+  color: white;
+  animation: pulse 1s infinite;
+}
+
+.taptapgo-char-pending {
+  color: #6b7280;
+}
+
+.taptapgo-tab {
+  background: #e5e7eb;
+  border-radius: 2px;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* UI Panel */
+.taptapgo-ui-panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+/* Statistics */
+.taptapgo-statistics {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.taptapgo-stats-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.taptapgo-stats-header h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.taptapgo-pause-indicator {
+  background: #fbbf24;
+  color: #92400e;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.taptapgo-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.taptapgo-stat-item {
+  text-align: center;
+}
+
+.taptapgo-stat-label {
+  font-size: 12px;
+  color: #64748b;
+  margin-bottom: 4px;
+}
+
+.taptapgo-stat-value {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.taptapgo-progress-bar {
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.taptapgo-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #3b82f6, #1d4ed8);
+  transition: width 0.3s ease;
+}
+
+/* Virtual Keyboard */
+.taptapgo-virtual-keyboard {
+  background: #1e293b;
+  border-radius: 8px;
+  padding: 16px;
+  color: white;
+}
+
+.taptapgo-keyboard-layout {
+  margin-bottom: 16px;
+}
+
+.taptapgo-keyboard-row {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+
+.taptapgo-key {
+  background: #374151;
+  border: 1px solid #4b5563;
+  border-radius: 4px;
+  padding: 8px;
+  min-width: 30px;
+  text-align: center;
+  font-family: monospace;
+  font-size: 12px;
+  transition: all 0.2s;
+}
+
+.taptapgo-key-active {
+  background: #3b82f6;
+  border-color: #2563eb;
+  box-shadow: 0 0 8px rgba(59, 130, 246, 0.5);
+  transform: scale(1.1);
+}
+
+/* Hand Guidance */
+.taptapgo-hand-guidance {
+  border-top: 1px solid #4b5563;
+  padding-top: 12px;
+}
+
+.taptapgo-hands {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.taptapgo-hand {
+  display: flex;
+  gap: 4px;
+}
+
+.taptapgo-finger {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 4px;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+  min-width: 40px;
+}
+
+.taptapgo-finger span {
+  font-size: 10px;
+  margin-top: 4px;
+}
+
+.taptapgo-finger-highlight {
+  background: #3b82f6;
+  color: white;
+  box-shadow: 0 0 8px rgba(59, 130, 246, 0.5);
+}
+
+/* Finger color coding */
+.taptapgo-finger-left-pinky, .taptapgo-finger-right-pinky {
+  background: #ef4444;
+}
+
+.taptapgo-finger-left-ring, .taptapgo-finger-right-ring {
+  background: #f97316;
+}
+
+.taptapgo-finger-left-middle, .taptapgo-finger-right-middle {
+  background: #eab308;
+}
+
+.taptapgo-finger-left-index, .taptapgo-finger-right-index {
+  background: #22c55e;
+}
+
+.taptapgo-finger-thumbs {
+  background: #8b5cf6;
+}
+
+/* Session Complete Modal */
+.taptapgo-session-complete {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2147483648;
+}
+
+.taptapgo-modal-overlay {
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.taptapgo-modal-content {
+  background: white;
+  border-radius: 12px;
+  padding: 32px;
+  text-align: center;
+  max-width: 400px;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+}
+
+.taptapgo-modal-content h3 {
+  margin: 0 0 20px;
+  font-size: 24px;
+  color: #1f2937;
+}
+
+.taptapgo-final-stats {
+  background: #f9fafb;
+  border-radius: 8px;
+  padding: 16px;
+  margin: 20px 0;
+}
+
+.taptapgo-final-stats div {
+  margin-bottom: 8px;
+  font-size: 16px;
+  color: #374151;
+}
+
+.taptapgo-final-stats strong {
+  color: #1f2937;
+  font-weight: 600;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .taptapgo-ui-panel {
+    grid-template-columns: 1fr;
+  }
+  
+  .taptapgo-hands {
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .taptapgo-stats-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

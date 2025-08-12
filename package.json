@@ -1,0 +1,27 @@
+{
+  "name": "taptapgo",
+  "version": "1.0.0",
+  "description": "Touch typing practice Chrome extension with React",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run build:content && npm run build:popup && npm run build:background",
+    "build:content": "vite build --config vite.content.config.js",
+    "build:popup": "vite build --config vite.config.js",
+    "build:background": "cp src/background/background.js dist/ && cp public/manifest.json dist/ && cp src/popup/popup.html dist/",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.246",
+    "@vitejs/plugin-react": "^4.0.3",
+    "autoprefixer": "^10.4.14",
+    "postcss": "^8.4.27",
+    "tailwindcss": "^3.3.3",
+    "vite": "^4.4.5"
+  },
+  "type": "module"
+}
